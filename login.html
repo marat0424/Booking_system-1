@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Вхід{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Вхід</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    {% include "includes/non_field_errors.html" %}
+                    {% for field in form %}
+                        {% include "includes/form_field.html" with field=field %}
+                    {% endfor %}
+                    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                    <button type="submit" class="btn btn-primary w-100">Увійти</button>
+                </form>
+                <p class="text-center mt-3 mb-0">
+                    <a href="{% url 'booking:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Немає акаунта? Зареєструватися</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
